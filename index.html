@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Weinsberg AR Test</title>
+    <script src="https://aframe.io"></script>
+    <script src="https://jsdelivr.net"></script>
+  </head>
+  <body style="margin: 0; overflow: hidden;">
+    <a-scene mindar-image="imageTargetSrc: https://jsdelivr.net;" color-space="sRGB" renderer="colorManagement: true, physicallyCorrectLights" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
+      <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+        <!-- Hier erscheint dein 3D-Objekt (aktuell ein roter Würfel & Text) -->
+        <a-box position="0 0.25 0" rotation="0 45 0" scale="0.5 0.5 0.5" color="#D32F2F"></a-box>
+        <a-text value="Willkommen in Weinsberg!" position="0 0.7 0" align="center" color="#FFFFFF" scale="0.8 0.8 0.8"></a-text>
+    </a-scene>
+  </body>
+</html>
