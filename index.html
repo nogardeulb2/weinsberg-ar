@@ -1,49 +1,40 @@
 <!DOCTYPE html>
 <html lang="de">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Weinsberg AR Test</title>
+    <link rel="stylesheet" href="./css/currentDesign.css">
     <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+    <script src="./scripts/currentActions.js" defer></script>
   </head>
-  <body style="margin: 0; overflow: hidden;">
-                                      <!-- https://cdn.jsdelivr.net/gh/hiukim/mind-ar-js@1.2.5/examples/image-tracking/assets/card-example/card.png - Das Bild dazu -->
-    <a-scene mindar-image="imageTargetSrc: https://cdn.jsdelivr.net/gh/hiukim/mind-ar-js@1.2.5/examples/image-tracking/assets/card-example/card.mind; 
-        filterMinCF: 0.0001; filterBeta: 0.001;" color-space="sRGB" 
-        renderer="colorManagement: true, physicallyCorrectLights" 
-        vr-mode-ui="enabled: false" 
-        device-orientation-permission-ui="enabled: false"
-    >
-        <!-- Lichtquellen, damit das 3D-Modell plastisch und blau leuchtet -->
-        <!--<a-light type="ambient" color="#ffffff" intensity="0.8"></a-light>-->
-        <!--<a-light type="directional" position="1 2 1" intensity="1"></a-light>-->
+  <body>
+    <!-- Der Button pinnt die AR-Inhalte an der aktuellen Weltposition fest. -->
+    <button id="pin-button" type="button" hidden>AR loslösen</button>
+    <!-- Der Link führt zu weiteren Informationen über Weinsberg. -->
+    <a id="info-button" href="https://de.wikipedia.org/wiki/Weinsberg" target="_self" rel="noopener noreferrer" hidden>Weitere Infos</a>
 
+    <!-- MindAR erkennt das Bildziel und steuert die Sichtbarkeit des Zielinhalts. -->
+    <a-scene mindar-image="imageTargetSrc: ./images/mind/weinsberg.mind; filterMinCF: 0.0001; filterBeta: 0.001; warmupTolerance: 10; missTolerance: 30;" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
          <a-assets>
-            <img id="wappen" src="./images/wappen_weinsberg.png" />
+            <!-- Die Bildquelle wird als Material fuer die Ebene im AR-Inhalt verwendet. -->
+            <img id="wappen" alt="Wappen von Weinsberg" src="./images/wappen_weinsberg.png">
         </a-assets>
 
-        <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
-        <a-entity mindar-image-target="targetIndex: 0"> 
-            <!-- Rote Box -->
-            <!-- a-box position="0 0.25 0" rotation="0 45 0" scale="0.5 0.5 0.5" color="#D32F2F"></a-box> --> 
-            <!-- Blauer Drache (lädt die Datei drache.glb aus deinem GitHub-Ordner) -->
-            <!-- <a-gltf-model src="./images/drache.glb" position="-0.15 -0.1 0.1" scale="0.025 0.025 0.025"  rotation="0 0 0" animation="property: rotation; to: 0 360 0; loop: true; dur: 8000; easing: linear"></a-gltf-model> -->
-            <!-- <a-image src="./images/wappen_weinsberg.png"
-              position="0 0.1 0.1" 
-              width="1" 
-              height="1" 
-              rotation="0 0 0"
-              shader="flat"
-              transparent="true"
-            ></a-image>-->
-             <a-plane 
-              position="0 0.1 0.1" 
-              width="0.9" 
-              height="1" 
-              material="src: #wappen; shader: flat; transparent: true;"
-            ></a-plane>
-            <a-text value="Willkommen in Weinsberg!" position="0 0.75 0.06" width="2.2" align="center" color="#FFFFFF" scale="0.8 0.8 0.8"></a-text>
+        <!-- Die Kamera bewegt sich nicht selbst mit der Szene, da das AR-Tracking die Weltposition vorgibt. -->
+        <a-camera look-controls="enabled: false"></a-camera>
+
+        <!-- Alle Elemente in diesem Container werden relativ zum erkannten Bildanker positioniert. -->
+        <a-entity id="ar-content" mindar-image-target="targetIndex: 0">
+            <!-- Das Wappen wird flach, transparent und ohne eigene Beleuchtung dargestellt. -->
+            <a-plane position="0 0.1 0.1" width="0.9" height="1" material="src: #wappen; shader: flat; transparent: true;"></a-plane>
+            <a-text value="Willkommen in Weinsberg!" position="0 0.75 0.06" width="2.5" align="center" color="#FFFFFF" scale="0.9 0.9 0.9"></a-text>
+            <!-- Die Entstehung steht unten links -->
+            <a-text value="Entstehung ca. 1241 n. Chr." position="-1.05 -0.55 0.06" width="1.8" align="left" color="#FFFFFF" scale="0.6 0.6 0.6"></a-text>
+
+            <!-- Die Einwohnerzahl steht unten rechts. -->
+            <a-text value="Einwohner ca. 13.500" position="0.28 -0.55 0.06" width="1.8" align="left" color="#FFFFFF" scale="0.6 0.6 0.6"></a-text>
         </a-entity>
     </a-scene>
   </body>

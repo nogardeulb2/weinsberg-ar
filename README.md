@@ -15,3 +15,7 @@ Besucherinnen und Besucher können an ausgewählten Stationen in Weinsberg QR-Co
 * **AR-Framework:** MindAR / A-Frame (WebXR)
 * **Hosting (Testphase):** GitHub Pages
 * **Lizenz:** Open Source (frei nutzbar für die Stadt Weinsberg)
+* **Erstellung der passenden QRs über https://www.qrcode-monkey.com/
+
+## Weitere nützliche Link
+* **Anker-Erstellung mit https://hiukim.github.io/mind-ar-js-doc/tools/compile/
